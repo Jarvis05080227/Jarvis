@@ -254,6 +254,8 @@ flowchart LR
 
 ## 许可
 
+The [MIT license](LICENSE) applies to the code and tests in `core/` and `tests/`. It excludes documentation (including README files), articles and images. No additional license for those materials is granted here.
+
 公开仓中 `core/` 和 `tests/` 的代码与测试采用 [MIT](LICENSE)。文档、文章和图片不在这项授权范围内。
 
 作者: [Jarvis05080227](https://github.com/Jarvis05080227) · 知乎「之南之北丶」
