@@ -21,7 +21,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ---
-This MIT license covers the code in core/ and tests/.
-Documentation, articles and images (README.md, docs/, articles/, media/) are
-licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
-(Both choices pending the author's confirmation.)
+The MIT license above applies to the code and tests in core/ and tests/.
+It excludes documentation (including README files), articles and images.
+No additional license for those materials is granted here.

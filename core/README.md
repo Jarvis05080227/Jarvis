@@ -1,3 +1,9 @@
+# December 2026 · 可运行的公开子集
+
+- [jarvis_hold_origin.py](jarvis_hold_origin.py) 保留现行实现里的 10 个函数。包括规则变化、写入轮次、立场归属、当前引用和确认依据的检查。输入应由调用方先核实。这里的签署标记只表示记录字段符合约定。
+- [replay_scope.py](replay_scope.py) 用合成记录演示局部状态变化。仓根运行 `python core/replay_scope.py`，无需网络和模型。
+- 完整运行架构见 [架构说明](../docs/architecture.md)。下面 42 个模块为早期快照，依赖表只描述该快照。
+
 # core/ — 架构代码切片
 
 这里是贾维斯私有仓里 42 个模块的原文, 共 20,382 行, 取自私有仓 commit `19c0ac0f8` (2026-10-10)。

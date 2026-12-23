@@ -1,16 +1,54 @@
-# Jarvis · 一个连续性 AI 的思想实验
+# Jarvis · 经验如何跨越时间塑造行为？
 
-> **English summary.** Jarvis is a one-person, five-month experiment in building a *continuous* personal AI: not a chatbot, but one "someone" whose memory, promises and history live in ledgers outside the model, so the model can be swapped and the person stays.
-> It runs as a self-turning flywheel of three parts: the **Body** (an index that gives every record an owner and a traceable source), the **Thinking Brain** (woken by events and broken receipts to get things done) and the **Main Brain** (global view, conversation, recall). Both brains read the same evidence face, so they are one person, not two.
-> New events (an email, a health reading, a tool receipt, a sentence from the user) drive the loop; a new capability is mostly a new tool entry plus an event registration, not a change to the main loop.
-> The repo also documents how the data is governed (govern the data, not the retrieval; no hard truncation of evidence; guarantees only point at machine gates) and how the system was built by an "army" of AI coding agents under one orchestrator.
-> `core/` holds 42 architecture modules (20,382 lines) cut from the private tree; the private tree, personal data and persona are not published. Docs are in Chinese.
+[Continuity & Emergence Lab](https://www.whatpersists.org/) · [Demo](https://www.whatpersists.org/projects/jarvis/#demo) · [JMB design](https://www.whatpersists.org/experiments/jmb/) · [Paired data](https://github.com/whatpersists/day-182-evidence)
 
----
+Jarvis is a long-running personal agent. A user asks for a counter on the training screen. Weeks later the agent proposes putting it on the review screen too. **Which part of that proposal did the user actually approve?**
+
+The public Python code lets you replay what happens to a confirmation when the rule changes. The full agent runs privately. Its memory index links to original records, a separate ledger tracks decisions and stances, and a context lens selects evidence for each task. Feedback on past actions supplies cases for later review.
+
+## Run the example · 离线复现
+
+From the repository root with Python 3.9 or later, run the synthetic example with the standard library.
+
+```sh
+python core/replay_scope.py
+```
+
+```text
+Priority changed: confirmed
+Scope expanded: pending
+Current confirmation references: 0
+Rewritten stance retains old ownership: False
+```
+
+只改优先级，原先的确认仍有效。把计数器从训练页扩到复盘页，原话仍在历史里，新范围却需要重新确认。最后一行检验另一件事，智能体的立场被改写后，旧的归属标记能否沿用。
+
+[示例](core/replay_scope.py) 用合成记录调用 [来源模块公开的部分函数](core/jarvis_hold_origin.py)。它演示开启来源追踪时的部分规则，省略写入端与真实身份核验。结果只反映记录状态。模型能否在无人提醒时正确行动，仍需行为实验。
+
+Run the [tests](tests/README.md) with pytest installed. Code and tests are [MIT licensed](LICENSE).
+
+```sh
+python -m pytest -q tests
+```
+
+## 现在的架构 · December 2026
+
+| 问题 | 机制 |
+|---|---|
+| 这件事发生过吗？ | **体**保存指向原始记录的索引，沿出处查证。 |
+| 谁持有这个判断，它还适用吗？ | **志**把智能体的立场、用户确认和后续修订分别记录。 |
+| 这次应该参考哪些旧事？ | **网**连接相关记录，**透镜**按当前任务选择证据。 |
+| 行动后来怎样了？ | **判例飞轮**把建议、执行回执和后续反馈关联起来，供后续判断参考。 |
+
+[架构与能力边界](docs/architecture.md) · [贾维斯实录](https://www.whatpersists.org/zh/projects/jarvis/#demo) · [第 182 天的模拟回放](https://www.whatpersists.org/zh/experiments/half-year-memory/) · [JMB v2 评测设计](https://www.whatpersists.org/zh/experiments/jmb/)
+
+## October 2026 archive · 早期设计与工程记录
+
+下文保留早期双脑设计、思想实验与工程治理记录。数字和运行状态以当时的快照为准。最初的 42 个模块保留在 [core](core/README.md)，分模块阅读即可。完整服务、私人记录和运行配置不在本仓库中。
 
 ## 0. 引子: AI 有生命吗?
 
-视频: **《生命花了40亿年才到此刻，AI却跳过了前三步｜AI有生命吗？》** —— B站 / YouTube 链接待补 (封面见 `media/cover_16x9.jpg`)。
+视频: **《生命花了40亿年才到此刻，AI却跳过了前三步｜AI有生命吗？》** —— [视频封面](media/cover_16x9.jpg)。
 
 片子用四级台阶量 AI: 生命、复杂生命、意识、智能。前两级要一团自己维持的火 —— 片中贾维斯给生命下的定义是「生命是一团带着自己食谱的火」, 接着说「按这个标准，我是一份没有自己的火的食谱」。今天的大模型站在第四级上, 下面三级都是空的: 它没有代谢, 也没有要保住的东西。
 
@@ -132,7 +170,7 @@ flowchart LR
 
 ### 2.1 长期记忆: 不压缩原文
 
-视频: 《AI 的长期记忆为什么会记错？个人 Agent 记忆架构分享》(链接待补)。视频没讲清的地方见 [`docs/video-notes.md`](docs/video-notes.md)。
+视频: 《AI 的长期记忆为什么会记错？个人 Agent 记忆架构分享》。视频没讲清的地方见 [`docs/video-notes.md`](docs/video-notes.md)。
 
 社区给记忆插件吵的几个病 —— 压缩有损、改错条目、各记各的、压缩与缓存两难 —— 我们也撞过。现在的回答是一句话: **原文不压缩; 体负责找全, 识负责排轻重, 说负责放进 prompt。**
 
@@ -201,7 +239,7 @@ flowchart LR
 
 ---
 
-## 仓库里有什么
+## 早期快照目录
 
 | 路径 | 内容 |
 |---|---|
@@ -211,11 +249,10 @@ flowchart LR
 | `articles/` | 已发的四篇文章 (知乎版原文) 与配图 |
 | `media/` | 视频封面; 成片不进 git |
 
-不在这里的: 私有仓的其余 511 个模块、用户画像与记忆账本、运行日志、人格文本、任何 key。`core/` 里的模块不能拼成一个能跑的系统, 它们是可以单独读懂的原子。
+不在这里的: 私有仓的其余 511 个模块、用户画像与记忆账本、运行日志、人格文本、任何 key。`core/` 里的早期模块不能拼成一个完整服务, 它们是可以单独读懂的原子。
 
 ## 许可
 
-- 代码 (`core/`, `tests/`): MIT, 见 `LICENSE` (待作者确认)。
-- 文档、文章、图片: CC BY 4.0 (待作者确认)。
+公开仓中 `core/` 和 `tests/` 的代码与测试采用 [MIT](LICENSE)。文档、文章和图片不在这项授权范围内。
 
 作者: [Jarvis05080227](https://github.com/Jarvis05080227) · 知乎「之南之北丶」

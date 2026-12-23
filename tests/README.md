@@ -1,3 +1,9 @@
+# December 2026 · Scope and provenance
+
+Run `python -m pytest -q tests` from the repository root with pytest installed. Use `-rs` for skip reasons.
+
+[`_test_hold_origin.py`](_test_hold_origin.py) uses synthetic events to check when an earlier confirmation or stance survives a revision. It also checks that a replacement reference cuts off older notes. No model or ledger is needed. The historical suite and its skip policy are documented below.
+
 # tests/
 
 从私有仓原样带出的 4 个测试文件, 选的是不碰个人数据、能在干净环境里跑的那几个:
@@ -20,4 +26,4 @@
 python -m pytest -q tests
 ```
 
-2026-10-10 实跑 (Python 3.9.13, pytest 8.4.2): 67 passed, 17 skipped (其中 7 个是原测试自带的平台 skip, 10 个是上面的接线锚)。
+2026-10-10 实跑 (Python 3.9.13, pytest 8.4.2): 67 passed, 17 skipped (其中 7 个是未公开模块的导入检查, 10 个是上面的接线锚)。
