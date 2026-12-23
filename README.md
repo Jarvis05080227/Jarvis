@@ -4,7 +4,7 @@
 
 Jarvis is a long-running personal agent. A user asks for a counter on the training screen. Weeks later the agent proposes putting it on the review screen too. **Which part of that proposal did the user actually approve?**
 
-The public Python code lets you replay what happens to a confirmation when the rule changes. The full agent runs privately. Its memory index links to original records, a separate ledger tracks decisions and stances, and a context lens selects evidence for each task. Feedback on past actions supplies cases for later review.
+The public Python code lets you replay what happens to a confirmation when the rule changes. The full agent runs privately. Five components support continuity. The Body indexes original records. Commitments track whose judgment is in force and where it applies. Precedents connect decisions to observed outcomes. The Lens selects evidence for the task at hand. The Network links related experiences across time.
 
 ## Run the example · 离线复现
 
@@ -31,14 +31,15 @@ Run the [tests](tests/README.md) with pytest installed. Code and tests are [MIT 
 python -m pytest -q tests
 ```
 
-## 现在的架构 · December 2026
+## 体、志、判例、透镜、网 · December 2026
 
 | 问题 | 机制 |
 |---|---|
 | 这件事发生过吗？ | **体**保存指向原始记录的索引，沿出处查证。 |
 | 谁持有这个判断，它还适用吗？ | **志**把智能体的立场、用户确认和后续修订分别记录。 |
-| 这次应该参考哪些旧事？ | **网**连接相关记录，**透镜**按当前任务选择证据。 |
-| 行动后来怎样了？ | **判例飞轮**把建议、执行回执和后续反馈关联起来，供后续判断参考。 |
+| 行动后来怎样了？ | **判例**关联建议、执行回执和后续反馈，供下一次判断参考。 |
+| 这次应该看哪些材料？ | **透镜**按当前任务选择证据，决定哪些内容进入上下文。 |
+| 还有哪些经历与此相关？ | **网**连接不同时间、不同来源的相关记录，保留回查线索。 |
 
 [架构与能力边界](docs/architecture.md) · [贾维斯实录](https://www.whatpersists.org/zh/projects/jarvis/#demo) · [第 182 天的模拟回放](https://www.whatpersists.org/zh/experiments/half-year-memory/) · [JMB v2 评测设计](https://www.whatpersists.org/zh/experiments/jmb/)
 
